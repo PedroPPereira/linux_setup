@@ -1,0 +1,93 @@
+---
+#
+# This configuration file defines a list of activated
+# clang-tidy checks and corresponding check options
+# for the `minimal_clang_tidy_warnings` feature.
+#
+# It contains those checks which have been considered useful
+# to be applied unconditionally to all source code.
+# It is a subset of the .clang-tidy configuration file.
+#
+#
+# from https://github.com/franneck94/CppProjectTemplate/blob/main/.clang-tidy
+# from https://github.com/cpp-best-practices/cmake_template/blob/main/.clang-tidy
+
+Checks: "-*, \
+  clang-analyzer-*, \
+  performance-*, \
+  modernize-*, \
+  -modernize-use-trailing-return-type, \
+  readability-*, \
+  -readability-non-const-parameter, \
+  bugprone-*, \
+  -bugprone-exception-escape, \
+  -bugprone-easily-swappable-parameters, \
+  cppcoreguidelines-*, \
+  -cppcoreguidelines-pro-bounds-constant-array-index, \
+  -cppcoreguidelines-avoid-magic-numbers, \
+  -cppcoreguidelines-non-private-member-variables-in-classes, \
+  misc-confusable-identifiers, \
+  misc-const-correctness, \  
+  misc-definitions-in-headers, \
+  misc-header-include-cycle, \
+  misc-include-cleaner, \
+  misc-misleading-bidirectional, \
+  misc-misleading-identifier, \
+  misc-misplaced-const, \
+  misc-new-delete-overloads, \
+  misc-no-recursion, \
+  misc-non-copyable-objects, \
+  misc-redundant-expression, \
+  misc-static-assert, \
+  misc-throw-by-value-catch-by-reference, \
+  misc-unconventional-assign-operator, \
+  misc-uniqueptr-reset-release, \
+  misc-unused-alias-decls, \
+  misc-unused-parameters, \
+  misc-unused-using-decls, \
+  misc-use-anonymous-namespace, \
+  google-explicit-constructor, \
+  #CERT Coding Standards
+  #cert-dcl50-cpp, \
+  #cert-dcl58-cpp, \
+  #cert-env33-c, \
+  #cert-err33-c, \
+  #cert-err34-c, \
+  #cert-err52-cpp, \
+  #cert-err58-cpp, \
+  #cert-err60-cpp, \
+  #cert-flp30-c, \
+  #cert-mem57-cpp, \
+  #cert-msc50-cpp, \
+  #cert-msc51-cpp, \
+  #cert-oop57-cpp, \
+  #cert-oop58-cpp, \
+  #concurrency-mt-unsafe, \
+  #concurrency-thread-canceltype-asynchronous, \
+  #High Integrity C++
+  #hicpp-exception-baseclass, \
+  #hicpp-ignored-remove-result, \
+  #hicpp-multiway-paths-covered, \
+  #hicpp-no-assembler, \
+  #hicpp-signed-bitwise, \
+  "
+
+# Paths of relative includes like `#include "header.h"` are recognized by
+# clang-tidy as `./application/adp/header.h`, whereas paths of absolute includes
+# like `#include "application/adp/header.h"` are recognized as a full path to the sandbox location
+# like `/home/q1/.cache/bazel/_bazel_q/0/sandbox/linux-sandbox/1/execroot/ddad/application/adp/header.h`
+# This regex allows for both styles by expecting the ddad repo identifier prefixing the path.
+# HeaderFilterRegex: "((external/amp/)|(external/units/)|(^\\.|ddad)/(application|bazel|common)/)"
+# AnalyzeTemporaryDtors: false
+
+WarningsAsErrors: ''
+HeaderFilterRegex: ''
+CheckOptions:
+  - key: IgnoredMacros
+    value: "TEST,INSTANTIATE,BENCHMARK,MATCHER"
+  - key: readability-identifier-naming.UnionCase
+    value: CamelCase
+  - key: readability-identifier-length.IgnoredVariableNames
+    value: 'x|y|z'
+  - key: readability-identifier-length.IgnoredParameterNames
+    value: 'x|y|z'

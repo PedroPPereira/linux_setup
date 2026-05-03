@@ -1,0 +1,269 @@
+{
+    //"folders": [
+    //    {
+    //        "path": "/home/assoreira/project"
+    //    }
+    //],
+    "launch": {
+        "configurations": [
+    {
+      "name": "Linux compile commands",
+      "includePath": ["${workspaceFolder}/**"],
+	  "compileCommands": "${workspaceFolder}/compile_commands.json",
+	  "defines": [],
+	  "compilerPath": "/usr/bin/clang-6.0",
+	  "cStandard": "c11",
+	  "cppStandard": "c++17",
+	  "intelliSenseMode": "clang-x64"
+    },
+
+    {
+      "name": "C++ DGB Launch",
+      "type": "cppdbg",
+      "request": "launch",
+      "program": "${workspaceRoot}/bazel-bin/application/adp/activities/safety_assessment/test/fuzzer/safety_assessment_fuzzer_regression",
+      "miDebuggerServerAddress": ":12345",
+      "cwd": "${workspaceRoot}",
+      "externalConsole": true,
+      "linux": {
+        "MIMode": "gdb"
+      }
+    },
+	
+	{
+		"name": "PYTHON DGB Trajectory KPI",
+		"type": "python",
+		"request": "launch",
+		"preLaunchTask": "[B dbg] BAZEL Trajectory KPI",
+		"program": "${workspaceFolder}/bazel-out/k8-dbg/bin/application/adp/test/evaluation/kpi/trajectory_prediction/py_kpi_calculation_job",
+		"console": "integratedTerminal",
+		"cwd": "${workspaceFolder}",
+		"args": [
+			"--input-path",
+			"//home//assoreira//res//parquets//lane_change//input_odo1", //input_odo1
+			"--output-path",
+			"//home//assoreira//res//parquets//lane_change//output3",
+			//"--longitudinal-distance-to-ego-limits", "[0, 100]",
+			//"--lateral-distance-to-ego-limits", "[0, 100]",
+			// "--predicted-trajectory-time-and-weights",
+			// "{\"3\":1.0,\"7\":0.0}",
+			"--min-trajectory-duration",
+			"5",
+			//"--enable-debug-json",
+			//"--disable-probability-weighted-error",
+			// "--probability-threshold-error", "0.8"
+		],
+	},
+	
+	{
+		"name": "C++ DGB Collision Evaluator Unit Tests",
+		"type": "cppdbg",
+		"preLaunchTask": "[B dbg] Collision Evaluator Unit Tests",
+		"request": "launch",
+		"program": "${workspaceFolder}/bazel-out/k8-dbg/bin/application/adp/test/support/evaluators/collision_evaluator/test/unit_tests",
+		"stopAtEntry": false,
+		"cwd": "${workspaceFolder}",
+		"environment": [],
+		"externalConsole": false,
+		"MIMode": "gdb",
+		"setupCommands": [
+			{
+				"environment-cd": "${workspaceRoot}",
+				"description": "Enable pretty-printing for gdb",
+				"text": "-enable-pretty-printing",
+				"ignoreFailures": true
+			}
+		],
+		"miDebuggerPath": "/usr/bin/gdb"
+	},
+
+	{
+		"name": "HOO Metrics",
+		"type": "python",
+		"request": "launch",
+		"program": "${workspaceFolder}/kpi/kpi-metrics/kpi_calculation/hands_off_option/metrics/hoo_availability_metrics.py",
+		"args": [
+			"--input-path",
+			"/home/assoreira/res/parquets/hoo130/input",
+			"--output-path",
+			"/home/assoreira/res/parquets/hoo130/output",
+			"--hoo-variant", "hoo130",
+			"--evaluate-construction-site-detection"
+		],
+		"console": "integratedTerminal",
+		"justMyCode": true
+	},
+		],
+        "version": "0.2.0"
+    },
+    "settings": {
+		//----------- CMAKE ----------- from franneck94
+		"cmake.showOptionsMovedNotification": false,
+		"cmake.options.statusBarVisibility": "visible",
+		//----------- DEFAULT INTELLISENSE -----------
+		"C_Cpp.intelliSenseEngine": "disabled",
+        "C_Cpp.autoAddFileAssociations": false,
+        "C_Cpp.default.browse.limitSymbolsToIncludedHeaders": false,
+        "C_Cpp.default.enableConfigurationSquiggles": false,
+        "C_Cpp.dimInactiveRegions": false,
+        "C_Cpp.formatting": "disabled",
+		"C_Cpp.autocomplete": "disabled",
+		"C_Cpp.errorSquiggles": "disabled",
+        "C_Cpp.clang_format_sortIncludes": true,
+		// "C_Cpp.codeAnalysis.clangTidy.checks.enabled": [
+		//     "abseil-cleanup-ctad"
+		// ],
+		// "C_Cpp.codeAnalysis.runAutomatically": true,
+		// "C_Cpp.codeAnalysis.clangTidy.enabled": true,
+		//----------- CLANGD -----------
+		//see https://github.com/clangd/vscode-clangd/blob/master/package.json
+        "clangd.arguments": [
+			//see https://manpages.debian.org/experimental/clangd/clangd.1.en.html
+            "--compile-commands-dir=${workspaceFolder}/build", //CHANGE THIS FOR SPECIFIC PROJECT
+			"--completion-style=detailed",
+            "--background-index",
+            "--cross-file-rename",
+            "--clang-tidy",
+			//"--clang-tidy-checks=-*,clang-analyzer-*,performance-*,modernize-*,-modernize-use-trailing-return-type,readability-*,-readability-non-const-parameter,bugprone-*,-bugprone-exception-escape,-bugprone-easily-swappable-parameters,cppcoreguidelines-*,-cppcoreguidelines-pro-bounds-constant-array-index,-cppcoreguidelines-avoid-magic-numbers,-cppcoreguidelines-non-private-member-variables-in-classes,misc-confusable-identifiers,misc-const-correctness,misc-definitions-in-headers,misc-header-include-cycle,misc-include-cleaner,misc-misleading-bidirectional,misc-misleading-identifier,misc-misplaced-const,misc-new-delete-overloads,misc-no-recursion,misc-non-copyable-objects,misc-redundant-expression,misc-static-assert,misc-throw-by-value-catch-by-reference,misc-unconventional-assign-operator,misc-uniqueptr-reset-release,misc-unused-alias-decls,misc-unused-parameters,misc-unused-using-decls,misc-use-anonymous-namespace,google-explicit-constructor",			
+			"--clang-tidy-checks=*,-abseil-*,-altera-*,-android-*,-fuchsia-*,-google-objc-*,-llvm*,-zircon-*,-modernize-use-trailing-return-type",			
+			"--suggest-missing-includes",
+			"--include-cleaner-stdlib",
+            "--header-insertion=iwyu",
+			"-all-scopes-completion=true", //test
+			"-j=2"
+        ],
+		"clangd.detectExtensionConflicts": false,
+        "clangd.checkUpdates": true,
+        "clangd.onConfigChanged": "restart",
+        "clangd.serverCompletionRanking": false,
+        "clangd.switchheadersource": true,
+		"clangd.fallbackFlags": [
+			// mandatory
+			"-Wall",
+			"-Wextra",
+			"-Wshadow",
+			"-Wnon-virtual-dtor",
+			"-Wpedantic",
+			// optional
+			"-Wold-style-cast", // warn for c-style casts
+			"-Wcast-align", // warn for potential performance problem casts
+			"-Wunused", // warn on anything being unused
+			"-Woverloaded-virtual", // warn if you overload (not override) a virtual function
+			"-Wconversion", // warn on type conversions that may lose data
+			"-Wformat=2", // warn on security issues around functions that format output (i.e., printf)
+			"-Wimplicit-fallthrough", // Warns when case statements fall-through. (Included with -Wextra in GCC, not in clang)
+			"-Wsign-conversion", // (Clang all versions, GCC >= 4.3) warn on sign conversions
+			"-Wdouble-promotion", // (GCC >= 4.6, Clang >= 3.8) warn if float is implicitly promoted to double
+			"-Wlifetime", // (only special branch of Clang currently) shows object lifetime issues
+			// GCC only
+			"-Wmisleading-indentation",
+			"-Wnull-dereference",
+			//"-Werror", // treat warnings as errors
+			//"-Weffc++", // usefull but can be too noisy, from Scott Meyers’ Effective C++
+			//"-Weverything", // enable every warning
+			// extra
+			"-pthread",
+			"-fuse-ld=lld",
+			"-fsanitize=address",
+			"-fsanitize=undefined",
+			"-stdlib=libc++",
+			"-std=c++17",
+		],
+		//"clangd.path": "/home/assoreira/.vscode-server/data/User/globalStorage/llvm-vs-code-extensions.vscode-clangd/install/15.0.6/clangd_15.0.6/bin/clangd",
+        //----------- FORMATTING -----------
+		"[cpp]": {
+			"editor.defaultFormatter": "xaver.clang-format"
+		},
+		//----------- GIT -----------
+        "git.ignoreLimitWarning": true,
+        "gitlens.codeLens.includeSingleLineSymbols": true,
+        //----------- PYTHON -----------
+        "python.formatting.provider": "black",
+        "python.linting.pylintEnabled": true,
+        "python.linting.enabled": true,
+        "python.formatting.blackArgs": ["--line-length", "120"],
+        //----------- EDITOR -----------
+        "editor.formatOnSave": true,
+        "editor.formatOnSaveMode": "file",
+        "editor.inlineSuggest.enabled": true,
+        "editor.autoClosingBrackets": "always",
+        "editor.autoClosingQuotes": "always",
+        "editor.foldingStrategy": "indentation",
+        "editor.autoIndent": "keep",
+        "editor.semanticHighlighting.enabled": true,
+        //----------- FILES -----------
+        "files.autoSave": "afterDelay",
+        "files.insertFinalNewline": true,
+        "files.trimTrailingWhitespace": true,
+        "workbench.settings.useSplitJSON": true,
+        "workbench.editor.wrapTabs": true,
+        "workbench.editor.tabSizing": "shrink",
+        "files.associations": {
+            "core": "cpp",
+            "dense": "cpp",
+            "vector": "cpp",
+            "string": "cpp",
+            "*.ipp": "cpp",
+            "hash_map": "cpp",
+            "hash_set": "cpp",
+            "*.tcc": "cpp",
+            "deque": "cpp",
+            "list": "cpp",
+            "unordered_map": "cpp",
+            "unordered_set": "cpp",
+            "slist": "cpp",
+            "memory": "cpp",
+            "array": "cpp",
+			".clang*": "yaml",
+			"*.clangd": "yaml",
+			"*.clang-format": "yaml",
+			"*.clang-tidy": "yaml",
+			"*.in": "cpp"
+        },
+        "files.watcherExclude": {
+        },
+        "files.exclude": {
+			"**/.settings": true
+        },
+        //----------- GENERAL -----------
+        "search.exclude": {
+        },
+        "explorer.confirmDelete": false,
+        "explorer.confirmDragAndDrop": false,
+    },
+    "tasks": {
+        "version": "2.0.0",
+        "tasks": [
+            {
+                "label": "[B dbg] BAZEL Trajectory KPI",
+                "type": "shell",
+                "command": "bazel build --config=adp_gcc9 --config=platform_ros --compilation_mode=dbg --copt=-O0 //application/adp/test/evaluation/kpi/trajectory_prediction:py_kpi_predicted_trajectory_job_image", //py_kpi_predicted_trajectory_job_image
+                "group": "build",
+                "presentation": {
+                    "clear": true,
+                    "panel": "shared",
+                    "reveal": "always"
+                },
+                "options": {
+                    "cwd": "${workspaceFolder}"
+                },
+                "problemMatcher": []
+            },
+            {
+                "label": "[B dbg] Collision Evaluator Unit Tests",
+                "type": "shell",
+                "command": "bazel build --config=adp_gcc9 --compilation_mode=dbg --copt=-O0 //application/adp/test/support/evaluators/collision_evaluator/test:unit_tests",
+                "group": "build",
+                "presentation": {
+                    "clear": true,
+                    "panel": "shared",
+                    "reveal": "always"
+                },
+                "options": {
+                    "cwd": "${workspaceFolder}"
+                },
+                "problemMatcher": []
+            },
+        ]
+    }
+}
